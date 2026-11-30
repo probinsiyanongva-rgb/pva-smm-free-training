@@ -128,11 +128,11 @@ test("the shared lesson runtime is identical in Lessons 2-7 (no drift)", () => {
   for (const name of ["A", "B"]) { const ref = part(page(2), name); [3, 4, 5, 6, 7].forEach((n) => assert.equal(part(page(n), name), ref, `Lesson ${n} runtime part ${name} drifted`)); }
 });
 
-test("quiz requirements: Lessons 1-4 active (approved pools present); Lessons 5-13 stay fail-safe", () => {
+test("quiz requirements: Lessons 1-7 active (approved pools present); Lessons 8-13 stay fail-safe", () => {
   manifest.lessons.forEach((l) => {
     const rule = l.requirements.find((r) => r.type === "quiz").rule;
-    assert.equal(rule, l.n <= 4 ? undefined : "quiz-pending", "lesson " + l.n);
-    assert.equal(fs.existsSync(path.join(root, "shared/smm/quizzes/lesson-" + l.n + ".js")), l.n <= 4, "pool file for lesson " + l.n);
+    assert.equal(rule, l.n <= 7 ? undefined : "quiz-pending", "lesson " + l.n);
+    assert.equal(fs.existsSync(path.join(root, "shared/smm/quizzes/lesson-" + l.n + ".js")), l.n <= 7, "pool file for lesson " + l.n);
   });
 });
 

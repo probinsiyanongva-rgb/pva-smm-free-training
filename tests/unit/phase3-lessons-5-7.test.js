@@ -40,14 +40,60 @@ test("l07-ws: 5 pieces, each with concept, accessibility check and asset source"
   assert.equal(rules["l07-ws"]({}).missing.length, 15);
 });
 
-test("Lessons 5-7 cannot be completed while their quiz pools are still in review", () => {
+test("Lessons 5-7 need BOTH the work sample and a passed (8/10) quiz", () => {
   const store = open(storage());
   [["l05-ws", calendar, 5], ["l06-ws", pack, 6], ["l07-ws", set, 7]].forEach(([id, ans, n]) => {
+    const quizId = "l0" + n + "-quiz";
+    assert.equal(store.markLessonComplete(n).ok, false, "nothing done");
     store.recordAttempt(id, { answer: ans });
     assert.equal(store.requirementStatus(id).passed, true);
-    assert.equal(store.requirementStatus("l0" + n + "-quiz").passed, false);
-    assert.equal(store.markLessonComplete(n).ok, false);
+    assert.equal(store.markLessonComplete(n).ok, false, "work sample only");
+    // The quiz engine records { passed } using the 80% pass mark (engine thresholds are tested below and in Phase 2).
+    store.recordAttempt(quizId, { passed: false, answer: { score: 7 } });
+    assert.equal(store.markLessonComplete(n).ok, false, "7/10");
+    store.recordAttempt(quizId, { passed: true, answer: { score: 8 } });
+    assert.equal(store.markLessonComplete(n).ok, true, "both");
   });
+  const s2 = open(storage());
+  s2.recordAttempt("l06-quiz", { passed: true, answer: { score: 10 } });
+  s2.recordAttempt("l06-ws", { answer: { ...pack, hooksRows: pack.hooksRows.slice(0, 9) } });
+  assert.equal(s2.markLessonComplete(6).ok, false, "quiz only, incomplete work sample");
+});
+
+test("the real Lesson 5-7 pools: 7/10 fails, 8/10 passes, best score kept, through the quiz engine", () => {
+  const Quiz = require("../../shared/smm/quiz.js");
+  for (const n of [5, 6, 7]) {
+    const pool = require("../../shared/smm/quizzes/lesson-" + n + ".js"), s = storage(), store = open(s);
+    const q = Quiz.create({ pool, store, requirementId: "l0" + n + "-quiz", historyKey: "lesson-" + n + ":quiz-history", questionsPerAttempt: 10, passMark: manifest.passMark });
+    const ans = (set, k) => set.map((x, i) => (i < k ? x.options.findIndex((o) => o.correct) : x.options.findIndex((o) => !o.correct)));
+    assert.equal(q.submit(ans(q.start(), 7)).passed, false);
+    assert.equal(store.requirementStatus("l0" + n + "-quiz").passed, false);
+    assert.equal(q.submit(ans(q.start(), 8)).passed, true);
+    q.submit(ans(q.start(), 2));
+    assert.equal(open(s).requirementStatus("l0" + n + "-quiz").passed, true);
+    assert.equal(open(s).getDraft("lesson-" + n + ":quiz-history", null).best, 8);
+  }
+});
+
+test("every Lesson 5-7 question, option and explanation matches the approved Revision 3.1 document", () => {
+  const doc = fs.readFileSync(path.join(root, "docs/reviews/smm-lessons-5-7-quiz-pools-rev3.1.md"), "utf8").replace(/\\/g, "");
+  let n = 0;
+  for (const L of [5, 6, 7]) for (const q of require("../../shared/smm/quizzes/lesson-" + L + ".js")) {
+    for (const str of [q.prompt, q.explanation, ...q.options.map((o) => o.text)]) { n++; assert.ok(doc.includes(str), "L" + L + " " + q.id + ": " + str); }
+    // Within the lesson's section of the document: header (id, tag, fixed), prompt, correct option, distractors, explanation.
+    const sec = doc.slice(doc.indexOf("## Lesson " + L + ":"), L < 7 ? doc.indexOf("## Lesson " + (L + 1) + ":") : undefined);
+    const head = "**Q" + q.id.slice(1) + "** · `" + q.tag + "`", all = sec.split("\n");
+    const at = all.findIndex((x) => x === head || x.startsWith(head + " · "));
+    assert.ok(at >= 0, "header " + head);
+    assert.equal(/ · fixed\b/.test(all[at]), q.fixed, q.id + " fixed flag");
+    const lines = all.slice(at + 1, at + 12).filter((x) => x.trim());
+    assert.equal(lines[0], q.prompt, q.id + " prompt");
+    assert.equal(lines[1], "- **Correct:** " + q.options[0].text, q.id + " correct option");
+    assert.deepEqual(lines.slice(2, 5), q.options.slice(1).map((o) => "- " + o.text), q.id + " distractors");
+    assert.equal(lines[5], "*Explanation:* " + q.explanation, q.id + " explanation");
+    assert.equal(q.options[0].correct, true);
+  }
+  assert.equal(n, 270);
 });
 
 const contract = {
@@ -56,7 +102,7 @@ const contract = {
   7: ["observeNotes", "pracStatic1", "pracStatic2", "pracVideo1", "pracVideo2", "accessChecklist", "accessibilityGaps", "csVisual1", "csVisual2", "csCarousel", "csVideo1", "csVideo2"]
 };
 for (const n of [5, 6, 7]) {
-  test(`Lesson ${n}: v1 field ids preserved; v2 store only; 8 steps; quiz pool not loaded yet`, () => {
+  test(`Lesson ${n}: v1 field ids preserved; v2 store only; 8 steps; approved quiz pool loads`, () => {
     const t = page(n);
     contract[n].forEach((id) => assert.ok(t.includes('"' + id), "missing field id " + id));
     assert.ok(!t.includes("progress-smm.js"));
@@ -66,7 +112,7 @@ for (const n of [5, 6, 7]) {
     [...t.matchAll(/data-goto="(\d+)"/g)].forEach((m) => assert.ok(Number(m[1]) <= 7));
     assert.ok(t.includes('id="storageNotice"') && t.includes('id="finishStatus"') && t.includes("Check requirements and finish Lesson " + n));
     assert.ok(!t.includes("This site does not store your written work"));
-    assert.ok(!t.includes("quizzes/lesson-" + n + ".js\"></script>"), "pool must not load before approval");
+    assert.ok(t.includes('<script src="../shared/smm/quizzes/lesson-' + n + '.js"></script>'), "approved quiz pool must load");
     assert.ok(t.includes("<title>Lesson " + n + ": " + manifest.lessons[n - 1].title.replace(/&/g, "&amp;") + " |"));
   });
 }
@@ -82,4 +128,22 @@ test("Lesson 6 teaches social search keywords; Lesson 7 is tool-neutral with WCA
   const t = page(7);
   assert.ok(!t.includes("Canva currently provides"));
   assert.ok(t.includes("https://www.w3.org/WAI/standards-guidelines/wcag/") && t.includes("7.4 Know where every asset comes from"));
+});
+
+test("Lesson 6.3 maps CTAs to Lesson 3's six objectives (approved Revision 3.1 wording); starter save CTA is Engagement", () => {
+  const t = page(6), l3 = page(3);
+  assert.ok(t.includes("<p>In your work sample, match each CTA to one of the six objectives from Lesson 3:</p>"));
+  const items = [...t.matchAll(/<li><strong>(\w+):<\/strong> ([^<]+)<\/li>/g)].map((m) => m[1] + ": " + m[2]);
+  assert.deepEqual(items, [
+    'Awareness: help people discover the brand or content. Example: "Follow us for Filipino pantry tips."',
+    'Engagement: invite comments, saves or shares. Example: "Tell us your favourite regional dish in the comments."',
+    'Traffic: send people to a page. Example: "Visit the link to see Amihan\'s gift boxes."',
+    'Leads: encourage an inquiry or sign-up. Example: "Send us a message if you have a question about our gift boxes."',
+    'Conversion: encourage a purchase or other approved action. Example: "Order a gift box from our shop page."',
+    'Retention: encourage existing customers to return or stay connected. Example: "Already ordered from Amihan? Keep us in mind for your next pantry restock."']);
+  const six = '["Awareness", "Engagement", "Traffic", "Leads", "Conversion", "Retention"]';
+  assert.ok(t.includes("var objectives = " + six) && l3.includes(six), "same six labels as Lesson 3");
+  assert.ok(t.includes('["Save this for your next pantry order", "Engagement"]') && !t.includes('"Save this for your next pantry order", "Retention"'));
+  // saved CTA drafts still win over the starter rows
+  assert.ok(t.includes("(savedCtas && savedCtas.length ? savedCtas : starterCtas"));
 });

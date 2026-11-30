@@ -1,5 +1,7 @@
-// Browser test, Phase 3 Batch B (Lessons 5-7): quiz still in review, completion guards, v1 import,
-// v2-only writes, reload restore, a simulated quiz release (stand-in pool, test-only), and blocked storage.
+// Browser test, Phase 3 Batch B (Lessons 5-7): quiz available, completion guards, v1 import, v2-only writes,
+// reload restore, the real approved pools (7/10 refused, retry, review, best score, 8/10 + work sample -> Done,
+// completion persists after reload), Lesson 6.3 mapping + Engagement starter, blocked storage with backup,
+// 375px layout and keyboard-only quiz.
 // Usage: node tests/e2e/lessons-5-7.e2e.js <baseUrl serving dist/> <path-to-dist>
 let pw; try { pw = require('playwright'); } catch (e) { pw = require(process.env.PLAYWRIGHT_PATH || 'playwright'); }
 const { chromium } = pw;
@@ -48,14 +50,24 @@ const restoreCheck = {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' });
   for (const n of [5, 6, 7]) {
     const url = base + '/lesson-' + n + '/';
-    // ---------- A: as shipped (pool in review) ----------
+    // ---------- A: work sample guards (quiz not yet passed) ----------
     let ctx = await browser.newContext(), p = await ctx.newPage(), errors = [];
     p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('ERR_TUNNEL_CONNECTION_FAILED')) errors.push(m.text()); });
     await p.goto(url);
     check(`L${n} loads without errors`, errors.length === 0, errors.join(' | '));
     check(`L${n} 8 step chips incl. Knowledge Check`, (await p.$$eval('#stepNav .step-chip', (x) => x.map((c) => c.textContent))).join('|') === '1. Start|2. Learn|3. Observe|4. Practice|5. Check|6. Knowledge Check|7. Apply|8. Done');
     await goStep(p, 5);
-    check(`L${n} quiz shows in-review message, start hidden`, (await p.textContent('#quizStatus')).includes('still in content review') && await p.$eval('#startQuiz', (e) => e.hidden));
+    check(`L${n} quiz available (start button shown, no pending message)`, !(await p.textContent('#quizStatus')).includes('content review') && !(await p.$eval('#startQuiz', (e) => e.hidden)));
+    if (n === 6) {
+      await goStep(p, 1);
+      const items = await p.$$eval('[data-step="1"] li strong', (x) => x.map((e) => e.textContent));
+      check('L6 6.3 shows the six objectives in Lesson 3 order', ['Awareness:', 'Engagement:', 'Traffic:', 'Leads:', 'Conversion:', 'Retention:'].every((w, i) => items.slice(-6)[i] === w), items.join(','));
+      check('L6 6.3 approved Retention example visible', (await p.textContent('[data-step="1"]')).includes('Already ordered from Amihan? Keep us in mind for your next pantry restock.'));
+      await goStep(p, 6);
+      const starter = await p.$eval('#ctaRows tr', (tr) => [tr.querySelector('input').value, tr.querySelector('select').value].join(' | '));
+      check('L6 starter CTA pre-labelled Engagement', starter === 'Save this for your next pantry order | Engagement', starter);
+      await goStep(p, 5);
+    }
     await goStep(p, 6);
     await p.click('#finishLesson');
     let st = await p.textContent('#finishStatus');
@@ -63,7 +75,7 @@ const restoreCheck = {
     await fills[n](p);
     await p.click('#finishLesson');
     st = await p.textContent('#finishStatus');
-    check(`L${n} complete sample + quiz in review -> only quiz blocks`, st === 'Not complete yet. Knowledge check: not available yet (still in content review).', st);
+    check(`L${n} complete sample + no quiz pass -> only quiz blocks`, st === 'Not complete yet. Knowledge check: pass with at least 8/10.', st);
     check(`L${n} not on Done`, !(await p.$eval('[data-step="7"]', (e) => e.classList.contains('is-active'))));
     await p.click('#buildExport');
     check(`L${n} export generated`, (await p.textContent('#exportBox')).includes('Amihan Kitchen'));
@@ -106,42 +118,109 @@ const restoreCheck = {
     check(`L${n} legacy page no errors`, errors.length === 0, errors.join(' | '));
     await ctx.close();
 
-    // ---------- C: simulated release (stand-in pool, test-only) ----------
+    // ---------- C: the real approved pool ----------
     ctx = await browser.newContext(); p = await ctx.newPage(); errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
-    const manifestSrc = fs.readFileSync(site + '/shared/smm/manifest.js', 'utf8').replace('rule:n<=4?undefined:"quiz-pending"', 'rule:n<=7?undefined:"quiz-pending"');
-    await p.route('**/shared/smm/manifest.js', (r) => r.fulfill({ contentType: 'application/javascript', body: manifestSrc }));
-    const pool1 = require(site + '/shared/smm/quizzes/lesson-1.js');
-    const poolSrc = fs.readFileSync(site + '/shared/smm/quizzes/lesson-1.js', 'utf8').replace(/PVASMMQuizLesson1/g, 'PVASMMQuizLesson' + n);
-    await p.route('**/shared/smm/quiz.js', (r) => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(site + '/shared/smm/quiz.js', 'utf8') + '\n' + poolSrc }));
     await p.goto(url);
-    const correct = new Map(pool1.map((q) => [q.prompt, q.options.find((o) => o.correct).text]));
+    const pool = require(site + '/shared/smm/quizzes/lesson-' + n + '.js');
+    const correct = new Map(pool.map((q) => [q.prompt, q.options.find((o) => o.correct).text]));
+    const explain = new Map(pool.map((q) => [q.prompt, q.explanation]));
+    const seenPrompts = [];
     async function attempt(k) {
       await goStep(p, 5);
       await p.click('#startQuiz');
       const fsets = await p.$$('#lessonQuiz fieldset');
       for (let i = 0; i < fsets.length; i++) {
         const prompt = (await (await fsets[i].$('legend')).textContent()).replace(/^\d+\.\s/, '');
+        seenPrompts.push(prompt);
         for (const lb of await fsets[i].$$('label')) { const t = (await lb.textContent()).trim(); if ((t === correct.get(prompt)) === (i < k)) { await (await lb.$('input')).check(); break; } }
       }
       await p.click('#lessonQuiz .btn-primary');
       return p.textContent('#quizStatus');
     }
-    check(`L${n} [release sim] 7/10 does not pass`, (await attempt(7)).includes('need at least 8/10'));
+    async function reviewOk() {
+      const legends = (await p.$$eval('#lessonQuiz legend', (x) => x.map((e) => e.textContent.replace(/^\d+\.\s/, ''))));
+      const review = await p.$$eval('#quizReview p', (x) => x.map((e) => e.textContent));
+      return review.length === 10 && review.every((r, i) => r.endsWith(explain.get(legends[i])) &&
+        (r.startsWith((i + 1) + '. Correct. ') || r.includes('Correct answer: ' + correct.get(legends[i]) + '. ')));
+    }
+    const s7 = await attempt(7);
+    check(`L${n} [real pool] 7/10 does not pass`, s7.startsWith('Score: 7/10') && s7.includes('need at least 8/10'), s7);
+    check(`L${n} [real pool] review shows correct answers and explanations`, await reviewOk());
+    check(`L${n} [real pool] inputs locked after submit`, await p.$$eval('#lessonQuiz input', (x) => x.every((i) => i.disabled)));
     await goStep(p, 6); await fills[n](p); await p.click('#finishLesson');
-    check(`L${n} [release sim] sample + 7/10 refused`, (await p.textContent('#finishStatus')) === 'Not complete yet. Knowledge check: pass with at least 8/10.');
-    check(`L${n} [release sim] 8/10 passes`, (await attempt(8)).includes('Knowledge check passed.'));
+    check(`L${n} [real pool] sample + 7/10 refused`, (await p.textContent('#finishStatus')) === 'Not complete yet. Knowledge check: pass with at least 8/10.');
+    const s8 = await attempt(8);
+    check(`L${n} [real pool] retry: 8/10 passes, best 8`, s8.startsWith('Score: 8/10. Best: 8/10.') && s8.includes('Knowledge check passed.'), s8);
+    const s5 = await attempt(5);
+    check(`L${n} [real pool] later 5/10 keeps best 8 and passed status`, s5.startsWith('Score: 5/10. Best: 8/10.'), s5);
+    const fixedPrompts = pool.filter((q) => q.fixed).map((q) => q.prompt);
+    check(`L${n} [real pool] every attempt showed all 4 fixed questions`, [0, 10, 20].every((o) => fixedPrompts.every((fp) => seenPrompts.slice(o, o + 10).includes(fp))));
+    check(`L${n} [real pool] every shown question is from the approved pool`, seenPrompts.length === 30 && seenPrompts.every((x) => correct.has(x)));
     await goStep(p, 6); await p.click('#finishLesson');
-    check(`L${n} [release sim] both pass -> Done`, await p.$eval('[data-step="7"]', (e) => e.classList.contains('is-active')), await p.textContent('#finishStatus'));
-    check(`L${n} [release sim] no page errors`, errors.length === 0, errors.join(' | '));
+    check(`L${n} [real pool] both pass -> Done, says saved`, await p.$eval('[data-step="7"]', (e) => e.classList.contains('is-active')) && /progress saved/.test(await p.textContent('#finishStatus')), await p.textContent('#finishStatus'));
+    await p.reload();
+    const after = await p.evaluate(() => JSON.parse(localStorage.getItem('pva-smm-ft-v2')));
+    check(`L${n} [real pool] completion persisted after reload`, !!(after.lessons && after.lessons[String(n)]) && after.records['l0' + n + '-quiz'].status === 'passed');
+    check(`L${n} [real pool] reload shows best score`, (await p.textContent('#quizStatus')).includes('Best score: 8/10. Knowledge check passed.'), await p.textContent('#quizStatus'));
+    check(`L${n} [real pool] no page errors`, errors.length === 0, errors.join(' | '));
     await ctx.close();
 
-    // ---------- D: storage blocked ----------
-    ctx = await browser.newContext(); p = await ctx.newPage(); errors = [];
+    // ---------- D: storage blocked: honest messages, no Done, in-page backup ----------
+    ctx = await browser.newContext({ acceptDownloads: true }); p = await ctx.newPage(); errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
-    await ctx.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('blocked', 'SecurityError'); }; });
+    await ctx.addInitScript(() => { const f = () => { throw new DOMException('blocked', 'SecurityError'); }; Storage.prototype.setItem = f; });
     await p.goto(url);
-    check(`L${n} storage blocked -> notice shown, no errors`, !(await p.$eval('#storageNotice', (e) => e.hidden)) && errors.length === 0, errors.join(' | '));
+    check(`L${n} storage blocked -> notice shown`, !(await p.$eval('#storageNotice', (e) => e.hidden)));
+    {
+      const pool = require(site + '/shared/smm/quizzes/lesson-' + n + '.js');
+      const correct = new Map(pool.map((q) => [q.prompt, q.options.find((o) => o.correct).text]));
+      await goStep(p, 5); await p.click('#startQuiz');
+      for (const f of await p.$$('#lessonQuiz fieldset')) {
+        const want = correct.get((await f.$eval('legend', (l) => l.textContent)).replace(/^\d+\.\s/, ''));
+        for (const l of await f.$$('label')) if ((await l.textContent()).trim() === want) { await (await l.$('input')).check(); break; }
+      }
+      await p.click('#lessonQuiz .btn-primary');
+      const q = await p.textContent('#quizStatus');
+      check(`L${n} storage blocked -> quiz passed but says NOT saved`, q.includes('Knowledge check passed.') && q.includes('NOT saved'), q);
+      await goStep(p, 6); await fills[n](p); await p.click('#finishLesson');
+      const msg = await p.textContent('#finishStatus');
+      check(`L${n} storage blocked -> finish does NOT show Done`, !(await p.$eval('[data-step="7"]', (e) => e.classList.contains('is-active'))));
+      check(`L${n} storage blocked -> says NOT recorded, offers backup`, /NOT recorded as complete/.test(msg) && /Download a backup/.test(msg), msg);
+      const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#storageBackup')]);
+      const backup = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+      const keys = Object.keys(backup.state.drafts || {});
+      check(`L${n} storage blocked -> backup holds this session's work`, backup.format === 'pva-progress-backup' && keys.some((k) => k.startsWith('lesson-' + n + ':')) && backup.state.records['l0' + n + '-quiz'].status === 'passed', keys.join(','));
+    }
+    check(`L${n} storage blocked -> no page errors`, errors.length === 0, errors.join(' | '));
+    await ctx.close();
+
+    // ---------- E: 375px layout and keyboard-only quiz ----------
+    ctx = await browser.newContext({ viewport: { width: 375, height: 800 } }); p = await ctx.newPage(); errors = [];
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(url);
+    let overflow = [];
+    for (let k = 0; k <= 7; k++) {
+      await p.evaluate((s) => { document.querySelectorAll('.step-panel').forEach((x) => x.classList.remove('is-active')); document.querySelector('[data-step="' + s + '"]').classList.add('is-active'); }, k);
+      if (k === 5) await p.click('#startQuiz');
+      const w = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (w > 1) overflow.push(k + ':' + w);
+    }
+    check(`L${n} 375px: no horizontal page overflow on any step`, overflow.length === 0, overflow.join(','));
+    await p.evaluate(() => { document.querySelectorAll('.step-panel').forEach((x) => x.classList.remove('is-active')); document.querySelector('[data-step="5"]').classList.add('is-active'); });
+    await p.focus('#startQuiz'); await p.keyboard.press('Enter');
+    const first = await p.$('#lessonQuiz fieldset input'); await first.focus();
+    let answered = 0;
+    for (let i = 0; i < 10; i++) {
+      await p.keyboard.press('Space');                       // select the focused option
+      answered += await p.evaluate((i) => !!document.querySelectorAll('#lessonQuiz fieldset')[i].querySelector('input:checked'), i);
+      if (i < 9) await p.keyboard.press('Tab');              // Tab moves to the next question's radio group
+    }
+    await p.keyboard.press('Tab'); await p.keyboard.press('Enter');
+    const ks = await p.textContent('#quizStatus');
+    check(`L${n} keyboard only: 10 answers chosen with Tab/Space and submitted with Enter`, answered === 10 && /^Score: \d+\/10\./.test(ks), answered + ' | ' + ks);
+    check(`L${n} keyboard: focus is visible on quiz radio`, await p.evaluate(() => { const i = document.querySelector('#lessonQuiz input'); i.disabled = false; i.focus(); const cs = getComputedStyle(i); return document.activeElement === i && (cs.outlineStyle !== 'none' || cs.boxShadow !== 'none'); }));
+    check(`L${n} layout/keyboard no page errors`, errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
   await browser.close();
