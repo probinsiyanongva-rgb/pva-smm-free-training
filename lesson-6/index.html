@@ -79,6 +79,15 @@
 
     <div class="step-kicker" style="margin-top:20px;">6.3 CTA selection</div>
     <p>Use a CTA that fits the purpose: comment with an experience, save a tip, share with someone who needs it, visit a page, ask a question, learn more, or take an approved business action.</p>
+    <p>In your work sample, match each CTA to one of the six objectives from Lesson 3:</p>
+    <ul>
+      <li><strong>Awareness:</strong> help people discover the brand or content. Example: "Follow us for Filipino pantry tips."</li>
+      <li><strong>Engagement:</strong> invite comments, saves or shares. Example: "Tell us your favourite regional dish in the comments."</li>
+      <li><strong>Traffic:</strong> send people to a page. Example: "Visit the link to see Amihan's gift boxes."</li>
+      <li><strong>Leads:</strong> encourage an inquiry or sign-up. Example: "Send us a message if you have a question about our gift boxes."</li>
+      <li><strong>Conversion:</strong> encourage a purchase or other approved action. Example: "Order a gift box from our shop page."</li>
+      <li><strong>Retention:</strong> encourage existing customers to return or stay connected. Example: "Already ordered from Amihan? Keep us in mind for your next pantry restock."</li>
+    </ul>
 
     <div class="step-kicker" style="margin-top:20px;">6.4 Social SEO: words people search for</div>
     <p>People also find posts by searching inside social platforms. Help them by using the plain, specific words your audience would actually type, such as <em>Filipino pantry gift box</em> or <em>how to store</em> a product, naturally in the caption and in any on-screen text. Keywords must describe what the post is really about: don't add popular but unrelated words just to be found, and don't stuff a caption with keywords or a wall of hashtags. Search features differ by platform and change over time, so check the platform's own help pages before relying on one.</p>
@@ -209,7 +218,7 @@
 <script src="../shared/smm/manifest.js"></script>
 <script src="../shared/smm/validators.js"></script>
 <script src="../shared/smm/quiz.js"></script>
-<!-- The Lesson 6 quiz pool (../shared/smm/quizzes/lesson-6.js) is added here only after content review. -->
+<script src="../shared/smm/quizzes/lesson-6.js"></script>
 <script>
 (function () {
   "use strict";
@@ -424,7 +433,7 @@
     ctaRows.appendChild(tr);
   }
   var savedCtas = L.getDraft(LESSON_ID, "ctaRows", null);
-  var starterCtas = [["Save this for your next pantry order", "Retention"], ["Tell us your favorite regional flavor in the comments", "Engagement"]];
+  var starterCtas = [["Save this for your next pantry order", "Engagement"], ["Tell us your favorite regional flavor in the comments", "Engagement"]];
   (savedCtas && savedCtas.length ? savedCtas : starterCtas.concat(Array(6).fill(null))).forEach(function (r) { addCtaRow(r); });
   document.getElementById("addCtaRow").addEventListener("click", function () { addCtaRow(); });
   function collectCtas() {
