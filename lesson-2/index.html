@@ -486,12 +486,14 @@
       });
       if (answers.some(function (x) { return x < 0; })) { quizStatus.textContent = "Please answer all 10 questions."; return; }
       var r = quiz.submit(answers);
+      quizStatus.setAttribute("tabindex", "-1"); // focusable for the move below, not added to the Tab order
       submit.disabled = true;
       quizHost.querySelectorAll("input").forEach(function (x) { x.disabled = true; });
       quizStatus.textContent = "Score: " + r.score + "/10. Best: " + r.best + "/10. " +
         (r.passed ? "Knowledge check passed." : "You need at least 8/10. Review the explanations, then start a new attempt.") +
         (r.saved ? "" : " This result is NOT saved in this browser and will be lost when you close or reload the page. See the notice at the top of the page.");
       if (!r.saved) showStorageNotice();
+      quizStatus.focus(); // a11y: the disabled Submit button would otherwise drop focus; land on the score, review follows
       r.review.forEach(function (x, i) {
         var p = document.createElement("p");
         p.textContent = (i + 1) + ". " + (x.correct ? "Correct. " : "Not quite. Correct answer: " + x.correctAnswer + ". ") + x.explanation;
@@ -509,6 +511,7 @@
   startQuiz.addEventListener("click", function () {
     if (!quiz) { quizStatus.textContent = "The knowledge check could not load. Reload the page to try again."; return; }
     quiz.start(); renderQuiz(); quizStatus.textContent = "Choose one answer for each question.";
+    var firstQ = quizHost.querySelector("fieldset"); firstQ.setAttribute("tabindex", "-1"); firstQ.focus(); // a11y: questions render above Start; go to question 1
   });
   if (quiz) {
     var hist = quiz.history();
