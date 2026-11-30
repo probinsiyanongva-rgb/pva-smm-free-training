@@ -207,6 +207,14 @@ const restoreCheck = {
       if (w > 1) overflow.push(k + ':' + w);
     }
     check(`L${n} 375px: no horizontal page overflow on any step`, overflow.length === 0, overflow.join(','));
+    if (n === 6) {
+      // Lesson 6 phone layout: hook and CTA cards fill the column (tbody stacked), starter CTA not clipped.
+      const cards = await p.evaluate(() => ['#hooksTable', '#ctaTable'].map((sel) => { const t = document.querySelector(sel), tr = t.querySelector('tbody tr');
+        return { table: Math.round(t.getBoundingClientRect().width), card: Math.round(tr.getBoundingClientRect().width), tbody: getComputedStyle(t.querySelector('tbody')).display }; }));
+      check('L6 375px: hook and CTA cards fill the column', cards.every((c) => c.tbody === 'block' && Math.abs(c.table - c.card) <= 1), JSON.stringify(cards));
+      const starter = await p.$eval('#ctaRows tr input', (i) => ({ v: i.value, clipped: i.scrollWidth > i.clientWidth }));
+      check('L6 375px: starter CTA "Save this for your next pantry order" fully visible', starter.v === 'Save this for your next pantry order' && !starter.clipped, JSON.stringify(starter));
+    }
     await p.evaluate(() => { document.querySelectorAll('.step-panel').forEach((x) => x.classList.remove('is-active')); document.querySelector('[data-step="5"]').classList.add('is-active'); });
     await p.focus('#startQuiz'); await p.keyboard.press('Enter');
     const first = await p.$('#lessonQuiz fieldset input'); await first.focus();

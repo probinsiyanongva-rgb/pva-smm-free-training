@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<style>
+  /* Phone layout: the shared stacked-card rule leaves <tbody> as a table row group, so the hook and CTA
+     cards shrink to their content width and long CTAs are clipped in their inputs. Let them fill the column. */
+  @media (max-width: 640px) { .builder-table tbody { display: block; } }
+</style>
 </head>
 <body>
 
