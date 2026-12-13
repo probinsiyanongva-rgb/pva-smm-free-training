@@ -9,11 +9,12 @@ const spec = {
   4: { fixed: ["q01:pillars", "q02:platform-fit", "q03:trends", "q04:capacity"], tags: ["pillars", "platform-fit", "trends", "capacity", "formats"] },
   5: { fixed: ["q01:workflow", "q02:capacity", "q03:approval", "q04:changes"], tags: ["workflow", "capacity", "approval", "changes", "fields"] },
   6: { fixed: ["q01:hooks", "q02:ctas", "q03:claims", "q04:seo"], tags: ["hooks", "ctas", "claims", "seo", "structure"] },
-  7: { fixed: ["q01:hierarchy", "q02:accessibility", "q03:assets", "q04:video"], tags: ["hierarchy", "accessibility", "assets", "video", "scope"] }
+  7: { fixed: ["q01:hierarchy", "q02:accessibility", "q03:assets", "q04:video"], tags: ["hierarchy", "accessibility", "assets", "video", "scope"] },
+  8: { fixed: ["q01:workflow", "q02:approval", "q03:clearance", "q04:authority"], tags: ["workflow", "approval", "clearance", "verification", "authority"] }
 };
 const fakeStore = { recordAttempt: () => ({ saved: true }), getDraft: (k, f) => f, saveDraft: () => true, requirementStatus: () => ({ passed: false }) };
 
-for (const n of [2, 3, 4, 5, 6, 7]) {
+for (const n of [2, 3, 4, 5, 6, 7, 8]) {
   const pool = require("../../shared/smm/quizzes/lesson-" + n + ".js");
   test(`Lesson ${n} pool: structure, fixed coverage questions, 3 questions per tag`, () => {
     assert.equal(pool.length, 15);
