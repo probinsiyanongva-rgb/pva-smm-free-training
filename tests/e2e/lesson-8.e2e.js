@@ -81,7 +81,8 @@ async function fillPack(p) {
   check("L8 refuses incomplete work sample and unpassed quiz", status.startsWith("Not complete yet. Work sample:") && status.includes("Knowledge check: pass with at least 8/10."), status);
   await fillPack(p);
   await p.click("#buildExport");
-  check("L8 exports all five sections", ["1. PUBLISHING WORKFLOW SUMMARY","2. APPROVAL LOG","3. PRE-PUBLISH CHECKLIST","4. POST-PUBLISH VERIFICATION RECORD","5. EXCEPTION / ESCALATION NOTE"].every(x => (await p.textContent("#exportBox")).includes(x)));
+  const exportText = await p.textContent("#exportBox");
+  check("L8 exports all five sections", ["1. PUBLISHING WORKFLOW SUMMARY","2. APPROVAL LOG","3. PRE-PUBLISH CHECKLIST","4. POST-PUBLISH VERIFICATION RECORD","5. EXCEPTION / ESCALATION NOTE"].every(x => exportText.includes(x)));
   await p.click("#finishLesson");
   status = await p.textContent("#finishStatus");
   check("L8 complete work sample still requires quiz pass", status === "Not complete yet. Knowledge check: pass with at least 8/10.", status);
