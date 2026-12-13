@@ -97,7 +97,31 @@ const rules=Object.freeze({
     .forEach(([k,l])=>{if(!filled(o[k]))m.push(l+": concept");if(!filled(o[k+"Access"]))m.push(l+": accessibility check");
       if(!filled(o[k+"Source"]))m.push(l+": asset source");});
   return{ok:m.length===0,missing:m};},
-"l08-ws":()=>({ok:false,missing:["Lesson 8 validator not implemented"]}),
+"l08-ws":(a)=>{
+  // Publishing & Approval Pack: completion-only checks across five required sections.
+  // Existing Lesson 8 field IDs remain intact for one-time v1 draft migration.
+  const o=a&&typeof a==="object"?a:{},m=[];
+  const workflow=o.workflow&&typeof o.workflow==="object"?o.workflow:{};
+  [["planApprovalRule","Approval rule"],["planWhoApproves","Approver roles"],["planSchedulingProcess","Scheduling process"],["planVerification","Verification steps"],["planEscalation","Exception handling"]]
+    .forEach(([k,l])=>{if(!filled(workflow[k]))m.push("Workflow summary: "+l);});
+  const log=Array.isArray(o.approvalLog)?o.approvalLog:[];
+  if(log.length<5)m.push("Approval log: add at least 5 records");
+  log.forEach((r,i)=>{
+    r=Array.isArray(r)?r:[];
+    const labels=["post ID","platform/account","caption version","asset version","authorized approver","approval status","approval date or pending status","evidence/reference","conditions or requested changes","publishing status"];
+    labels.forEach((label,j)=>{if(!filled(r[j]))m.push("Approval log row "+(i+1)+": "+label);});
+  });
+  const checks=Array.isArray(o.prepublishChecklist)?o.prepublishChecklist:[];
+  if(checks.length!==10)m.push("Pre-publish checklist: include all 10 checks");
+  else if(checks.some(x=>x!==true))m.push("Pre-publish checklist: confirm all 10 checks have been reviewed");
+  const ver=o.verification&&typeof o.verification==="object"?o.verification:{};
+  [["verificationPostId","post ID"],["verificationPlatform","platform/account"],["verificationCheckedAt","date/time checked"],["verificationCaptionCreative","caption and creative comparison"],["verificationLinksTags","link and tag checks"],["verificationFindings","findings"],["verificationStatus","final status"],["verificationEvidence","evidence reference"]]
+    .forEach(([k,l])=>{if(!filled(ver[k]))m.push("Post-publish verification: "+l);});
+  const ex=o.exception&&typeof o.exception==="object"?o.exception:{};
+  [["errIssue","Issue"],["errEvidence","Evidence"],["errImpact","Impact"],["errAction","Action"],["errNextStep","Next Step"]]
+    .forEach(([k,l])=>{if(!filled(ex[k]))m.push("Exception note: "+l);});
+  return{ok:m.length===0,missing:m};
+},
 "l09-ws":()=>({ok:false,missing:["Lesson 9 validator not implemented"]}),
 "l10-ws":()=>({ok:false,missing:["Lesson 10 validator not implemented"]}),
 "l11-ws":()=>({ok:false,missing:["Lesson 11 validator not implemented"]}),
