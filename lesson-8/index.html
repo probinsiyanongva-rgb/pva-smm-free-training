@@ -3,192 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lesson 8: Scheduling, Publishing & Approval Workflow | PVA Free Training — SMM</title>
-<meta name="description" content="Lesson 8 of the Social Media Management VA Beginner Foundations training — execution accuracy and approval controls.">
+<title>Lesson 8: Scheduling, Publishing &amp; Approval Management | PVA Free Training — SMM</title>
+<meta name="description" content="Lesson 8 of the Social Media Management VA Beginner Foundations training — publishing controls, approvals and post-publish verification.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/styles.css">
+<style>
+.approval-record { border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; background:var(--paper); }
+.approval-record h3 { margin:0 0 10px; font-size:1rem; }
+.approval-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.approval-fields label, .verification-fields label { display:block; font-size:.84rem; font-weight:600; }
+.approval-fields input, .verification-fields input, .verification-fields textarea { width:100%; margin-top:5px; }
+.checklist-item { display:flex; gap:10px; align-items:flex-start; margin:10px 0; }
+.checklist-item input { margin-top:4px; }
+@media(max-width:640px) { .approval-fields { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
-
-<div class="route-bar">
-  <div class="route-track">
-    <a class="home-btn" href="../">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3l9-8z"/></svg>
-      PVA Free Training — SMM
-    </a>
-    <span class="sep">/</span>
-    <span class="current">Lesson 8</span>
-  </div>
-</div>
-
-<header class="page-header">
-  <div class="container">
-    <div class="eyebrow">Lesson 8 of 13</div>
-    <h1>Scheduling, Publishing &amp; Approval Workflow</h1>
-    <p class="lede">Execution accuracy and approval controls — the difference between "ready to schedule" and "ready to publish."</p>
-  </div>
-</header>
-
+<div class="route-bar"><div class="route-track">
+<a class="home-btn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v-6H11v6H6v-9H3l9-8z"/></svg>PVA Free Training — SMM</a>
+<span class="sep">/</span><span class="current">Lesson 8</span>
+</div></div>
+<header class="page-header"><div class="container">
+<div class="eyebrow">Lesson 8 of 13</div>
+<h1>Scheduling, Publishing &amp; Approval Management</h1>
+<p class="lede">Protect the publishing process by checking what goes live, recording approvals, and verifying the result.</p>
+</div></header>
 <main class="container">
+<div class="callout" id="storageNotice" role="alert" hidden style="margin-bottom:16px; border-left:4px solid var(--rust);">
+<strong>This browser is not saving your progress right now.</strong>
+<p style="margin:8px 0;">This can happen in private browsing or when site storage is blocked or full. You can keep working, but your answers, quiz results and lesson completion are kept only until you close or reload this page.</p>
+<p style="margin:8px 0;">To keep your work: download a backup now, then open the course in a normal browser window and restore it on the <a href="../progress/">Back up / restore progress</a> page.</p>
+<button class="btn btn-secondary" type="button" id="storageBackup">Download a backup of this page's progress</button>
+<p id="storageBackupStatus" role="status" aria-live="polite" style="margin:8px 0 0;"></p>
+</div>
+<nav class="step-nav" id="stepNav" aria-label="Lesson steps"></nav>
+<div class="progress-rail" style="margin-top:6px;"><span id="lessonProgressBar" style="width:0%;"></span></div>
 
-  <nav class="step-nav" id="stepNav" aria-label="Lesson steps"></nav>
-  <div class="progress-rail" style="margin-top:6px;"><span id="lessonProgressBar" style="width:0%;"></span></div>
+<section class="step-panel folder-tab" data-tab="Start here" data-step="0">
+<h2>Before you start</h2>
+<p>By the end of this lesson, you should be able to:</p>
+<ul>
+<li>Explain the stages of a publishing workflow.</li>
+<li>Maintain a clear approval and publishing record.</li>
+<li>Perform pre-publish checks and distinguish creative approval from other clearances.</li>
+<li>Decide whether content is Ready, Blocked, or Needs Clarification.</li>
+<li>Handle publishing problems within your authority.</li>
+<li>Verify published content and document discrepancies.</li>
+<li>Prepare a five-part Publishing &amp; Approval Pack.</li>
+</ul>
+<div class="key-idea">A Social Media Management VA helps protect the client's publishing process by checking content before it goes live and verifying the result afterward.</div>
+<p style="font-size:.88rem;color:var(--ink-soft);">Your eighth work sample is the <strong>Publishing &amp; Approval Pack</strong> for fictional training business Amihan Kitchen.</p>
+<div class="btn-row"><button class="btn btn-primary" data-goto="1">Start the lesson</button></div>
+</section>
 
-  <!-- STEP 0 -->
-  <section class="step-panel folder-tab" data-tab="Start here" data-step="0">
-    <h2>Before you start</h2>
-    <p>By the end of this lesson you should be able to:</p>
-    <ul>
-      <li>Explain the difference between drafting, approval, scheduling, and publishing</li>
-      <li>Identify common pre-publishing checks</li>
-      <li>Track content readiness and approval</li>
-      <li>Verify published content after posting</li>
-      <li>Handle scheduling problems without hiding errors</li>
-    </ul>
-    <div class="key-idea">A post being ready to schedule is different from a post being ready to publish. The VA should know the client's approval rule and verify the details before the content goes live.</div>
-    <p style="font-size:0.88rem; color:var(--ink-soft);">This lesson ends with your eighth work sample: the <strong>Publishing &amp; Approval Plan</strong>.</p>
-    <div class="btn-row"><button class="btn btn-primary" data-goto="1">Start the lesson</button></div>
-  </section>
+<section class="step-panel folder-tab" data-tab="Learn" data-step="1">
+<div class="step-kicker">Learn — 8.1 Understand the publishing workflow</div>
+<ol>
+<li><strong>Drafting</strong> — Prepare the caption, creative asset, links, tags, and other elements from the client brief.</li>
+<li><strong>Review</strong> — Check accuracy, completeness, brand consistency, and client instructions.</li>
+<li><strong>Approval</strong> — The authorized person approves or requests changes.</li>
+<li><strong>Scheduling</strong> — Enter approved content into the agreed tool/calendar with the correct account, date, and time.</li>
+<li><strong>Publishing</strong> — Content goes live through the scheduler or authorized manual publishing.</li>
+<li><strong>Verification</strong> — Check the live post against the approved content and confirm relevant elements work.</li>
+</ol>
+<p>Approval, scheduling, and publishing are different events. A post can be approved but not scheduled; scheduled but not published; or published but not yet checked.</p>
+<div class="step-kicker" style="margin-top:20px;">8.2 Maintain a consistent approval and publishing record</div>
+<p>Lesson 5 established this workflow vocabulary. Keep the same status labels:</p>
+<p><strong>Idea → Briefed → Draft → Internal Review → Client Approval → Approved → Scheduled → Published → Reviewed</strong></p>
+<ul>
+<li><strong>Internal Review</strong> is the VA/team check. <strong>Client Approval</strong> means the client is reviewing the post.</li>
+<li><strong>Approved</strong> means the authorized person approved the identified content and asset versions.</li>
+<li><strong>Scheduled</strong> means the post is entered into the publishing tool with a confirmed schedule.</li>
+<li><strong>Published</strong> means the post appears to have gone live. <strong>Reviewed</strong> means the live post has been checked against the approved version.</li>
+<li>Record the post ID, platform/account, caption and asset versions, approver, approval status/date, evidence, conditions, and publishing status.</li>
+</ul>
+<p>The record should answer: Which exact version was approved, by whom, and what happened afterward? Approval of one version does not automatically cover a revised caption, replacement image, or changed link.</p>
+<div class="step-kicker" style="margin-top:20px;">8.3 Perform pre-publish checks</div>
+<ul>
+<li><strong>Content:</strong> approved caption, follows instructions, factual details supported, no unsupported claims.</li>
+<li><strong>Platform/account:</strong> correct platform and page/account, with suitable formatting.</li>
+<li><strong>Assets:</strong> correct approved image/video version, creative matches caption, text readable and accessible.</li>
+<li><strong>Links/CTA:</strong> link tested, correct destination, CTA matches destination and objective.</li>
+<li><strong>Scheduling:</strong> date, time, and time zone confirmed; scheduler connected to intended account.</li>
+<li><strong>Approval/clearance:</strong> approval recorded, conditions met, permissions clear, and sensitive claims/information reviewed by the appropriate person.</li>
+</ul>
+<div class="step-kicker" style="margin-top:20px;">8.4 Understand four types of clearance</div>
+<div class="table-wrap"><table class="builder-table">
+<thead><tr><th>Type</th><th>What it checks</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Creative approval</td><td>Client approves content and presentation</td><td>Client approves caption and design</td></tr>
+<tr><td>Factual clearance</td><td>Statements are accurate and supported</td><td>Product description matches confirmed information</td></tr>
+<tr><td>Technical clearance</td><td>Links, formatting, account, and publishing details work</td><td>Product link opens intended page</td></tr>
+<tr><td>Rights clearance</td><td>Necessary permissions/usage rights are in place</td><td>Permission to publish a customer photograph is confirmed</td></tr>
+</tbody></table></div>
+<div class="callout" style="margin-top:12px;"><strong>Role boundary:</strong> The VA does not provide legal or compliance sign-off. Check against the client brief and documented policies, identify missing evidence or permissions, flag concerns, and escalate to the client or authorized reviewer for confirmation. Creative approval does not automatically resolve factual, technical, or rights issues.</div>
+<div class="step-kicker" style="margin-top:20px;">8.5 Verify content after publishing</div>
+<ul>
+<li>Check the correct platform/account, image/video, and caption against the approved version.</li>
+<li>Check formatting, links, tags/mentions, and visibility where relevant.</li>
+<li>Record Published, then Reviewed after checking the live post.</li>
+<li>If something is wrong, capture evidence, record what happened, assess immediate impact, follow the correction procedure, and escalate when authority or approval is needed.</li>
+</ul>
+<p>Never conceal an error or claim a correction was made before checking the final state.</p>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="0">Back</button><button class="btn btn-primary" data-goto="2">Continue to Observe</button></div>
+</section>
 
-  <!-- STEP 1: LEARN -->
-  <section class="step-panel folder-tab" data-tab="Learn" data-step="1">
-    <div class="step-kicker">Learn — 8.1 Pre-publish checklist</div>
-    <ul>
-      <li>Correct platform and account</li>
-      <li>Correct asset and version</li>
-      <li>Caption reviewed</li>
-      <li>Links tested</li>
-      <li>CTA correct</li>
-      <li>Required tags or mentions confirmed</li>
-      <li>Approval recorded</li>
-      <li>Date/time/time zone correct</li>
-      <li>Rights/permissions checked</li>
-      <li>Sensitive claims or information reviewed</li>
-    </ul>
+<section class="step-panel folder-tab" data-tab="Observe" data-step="2">
+<div class="step-kicker">Observe — a broken link and an instruction to publish</div>
+<h2>What should the VA do next?</h2>
+<p>The client sends an Amihan Kitchen image and caption containing a product-page link and says, “Please schedule it now.” You test the link and discover it does not work. Write the safest next step.</p>
+<textarea class="text-response" id="observeNotes" style="min-height:110px;" placeholder="What would you do and tell the client?"></textarea>
+<div class="btn-row"><button class="btn btn-secondary" id="revealObserve" type="button">Show one safe approach</button></div>
+<div class="callout" id="observeReveal" hidden style="margin-top:14px;">Pause scheduling for the affected post, inform the client, and ask them to confirm the correct destination. Do not silently replace the link. A suitable message: “Before I schedule this, I noticed that the link in the content isn't working. Could you confirm the correct link? I want to make sure the post directs customers to the right page.”</div>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="1">Back</button><button class="btn btn-primary" data-goto="3">Continue to Practice</button></div>
+</section>
 
-    <div class="step-kicker" style="margin-top:20px;">8.2 After publishing</div>
-    <p>Verify that the correct post appeared, links work where relevant, formatting is acceptable, and the post is recorded as published. If something is wrong, document the issue and follow the client's correction/escalation process.</p>
+<section class="step-panel folder-tab" data-tab="Practice" data-step="3">
+<div class="step-kicker">Practice — publishing readiness audit</div>
+<h2>Ready, Blocked, or Needs Clarification?</h2>
+<p>For each fictional post, choose a status and explain why. Use the definitions below.</p>
+<ul><li><strong>Ready:</strong> required checks are complete, approval is recorded, and no known blocker remains.</li><li><strong>Blocked:</strong> a known issue prevents the next publishing step.</li><li><strong>Needs Clarification:</strong> important information, confirmation, or instruction is missing.</li></ul>
+<div id="readinessExercise"></div>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="2">Back</button><button class="btn btn-primary" data-goto="4">Continue to Check</button></div>
+</section>
 
-    <div class="step-kicker" style="margin-top:20px;">Quick check — put the stages in order</div>
-    <p>Drag these into the order content actually moves through.</p>
-    <div class="dragzone" id="orderZone" style="min-height:150px;"></div>
-    <div class="btn-row"><button class="btn btn-secondary" id="checkOrder">Check my order</button></div>
-    <div class="feedback-box" id="orderFeedback"></div>
+<section class="step-panel folder-tab" data-tab="Check" data-step="4">
+<div class="step-kicker">Check — publishing error</div>
+<h2>A post goes live with the wrong product image</h2>
+<p>The approved asset was a single-jar image, but the live post displays a gift-box image. Write an internal note using <strong>Issue → Evidence → Impact → Action → Next Step</strong>. No correction procedure is documented, so do not assume authority to replace or delete the live post.</p>
+<div class="exercise-item"><label class="prompt" for="errIssue">Issue</label><textarea class="text-response" id="errIssue"></textarea></div>
+<div class="exercise-item"><label class="prompt" for="errEvidence">Evidence</label><textarea class="text-response" id="errEvidence"></textarea></div>
+<div class="exercise-item"><label class="prompt" for="errImpact">Impact</label><textarea class="text-response" id="errImpact"></textarea></div>
+<div class="exercise-item"><label class="prompt" for="errAction">Action</label><textarea class="text-response" id="errAction"></textarea></div>
+<div class="exercise-item"><label class="prompt" for="errNextStep">Next Step</label><textarea class="text-response" id="errNextStep"></textarea></div>
+<div class="btn-row"><button class="btn btn-secondary" id="revealCheck" type="button">Show one safe example</button></div>
+<div class="callout" id="checkReveal" hidden style="margin-top:14px;"><strong>Issue:</strong> Wrong product image published on the Instagram post.<br><strong>Evidence:</strong> Live post shows the gift-box image instead of the approved single-jar image; screenshot saved.<br><strong>Impact:</strong> The live post may confuse customers about the product being promoted.<br><strong>Action:</strong> Captured evidence, recorded the discrepancy, and notified the client. Did not edit or delete the live post.<br><strong>Next Step:</strong> Asked the client for direction and will follow the approved correction procedure once confirmed.</div>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="3">Back</button><button class="btn btn-primary" data-goto="5">Continue to Knowledge Check</button></div>
+</section>
 
-    <div class="btn-row">
-      <button class="btn btn-secondary" data-goto="0">Back</button>
-      <button class="btn btn-primary" data-goto="2">Continue to Observe</button>
-    </div>
-  </section>
+<section class="step-panel folder-tab" data-tab="Knowledge Check" data-step="5">
+<div class="step-kicker">Knowledge Check — test your understanding</div>
+<h2>10 questions from the 15-question pool</h2>
+<p>You need at least 8 correct answers. You may retry; your best score is retained.</p>
+<div id="lessonQuiz"></div>
+<button class="btn btn-secondary" type="button" id="startQuiz">Start / retry knowledge check</button>
+<p id="quizStatus" role="status" aria-live="polite"></p><div id="quizReview"></div>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="4">Back</button><button class="btn btn-primary" data-goto="6">Continue to Apply</button></div>
+</section>
 
-  <!-- STEP 2: OBSERVE -->
-  <section class="step-panel folder-tab" data-tab="Observe" data-step="2">
-    <div class="step-kicker">Observe — the "schedule this" request</div>
-    <h2>A broken link, and an instruction to post anyway</h2>
-    <p>The client sends an asset with a broken link and says, "Please schedule it now." Write the safest next step.</p>
-    <textarea class="text-response" id="observeNotes" style="min-height:100px;" placeholder="What's the safest next step?"></textarea>
-    <div class="btn-row"><button class="btn btn-secondary" id="revealObserve">Show one safe approach</button></div>
-    <div class="callout" id="observeReveal" style="display:none; margin-top:16px;">
-      Don't schedule it as-is, and don't silently fix it either. Flag it back to the client first: <em>"Before I schedule this, I noticed the link in the asset isn't working — can you confirm the correct link so I don't publish something broken?"</em> Scheduling a known error just to follow an instruction quickly isn't actually helpful — a VA's job includes catching problems before they go live, not just executing requests literally.
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" data-goto="1">Back</button>
-      <button class="btn btn-primary" data-goto="3">Continue to Practice</button>
-    </div>
-  </section>
+<section class="step-panel folder-tab" data-tab="Apply" data-step="6">
+<div class="step-kicker">Apply — portfolio work sample</div>
+<h2>Build the Publishing &amp; Approval Pack</h2>
+<p>Prepare one integrated pack with five sections. Use fictional records and label proposed roles or procedures as fictional training arrangements. Do not invent actual staff names, tools, schedules, client policies, product details, prices, or claims.</p>
+<h3>1. Publishing workflow summary</h3>
+<p>Use these five fields to describe the approval rule, who approves, scheduling, verification, and exception handling. The fields retain the original Lesson 8 draft IDs.</p>
+<div id="planBuilder"></div>
+<h3 style="margin-top:24px;">2. Approval log — at least five fictional records</h3>
+<p>Each record must identify the exact content/asset versions, approver, status, evidence, conditions, and publishing status.</p>
+<div id="approvalLogBuilder"></div>
+<h3 style="margin-top:24px;">3. Pre-publish checklist</h3>
+<p>Review all ten checks before treating the checklist as complete.</p>
+<div id="prepublishChecklist"></div>
+<h3 style="margin-top:24px;">4. Post-publish verification record</h3>
+<p>Record one fictional live-post check, including any findings and evidence reference.</p>
+<div id="verificationBuilder" class="verification-fields"></div>
+<h3 style="margin-top:24px;">5. Exception / escalation note</h3>
+<p>Use the Issue → Evidence → Impact → Action → Next Step fields completed in the Check activity. Distinguish actions within an approved procedure from actions requiring client approval.</p>
+<div class="btn-row"><button class="btn btn-secondary" id="buildExport" type="button">Generate my Publishing &amp; Approval Pack</button></div>
+<div class="export-box no-print" id="exportBox" style="display:none;"></div>
+<div class="save-reminder no-print" id="saveReminder" style="display:none;">Save a copy of your work sample before leaving. Your answers are saved in this browser; keep your own portfolio copy and use <a href="../progress/">Back up / restore progress</a> if you change browsers or devices.</div>
+<div class="btn-row"><button class="btn btn-secondary" data-goto="5">Back</button><button class="btn btn-primary" id="finishLesson">Check requirements and finish Lesson 8</button></div>
+<p id="finishStatus" role="status" aria-live="polite"></p>
+</section>
 
-  <!-- STEP 3: PRACTICE -->
-  <section class="step-panel folder-tab" data-tab="Practice" data-step="3">
-    <div class="step-kicker">Practice — readiness audit</div>
-    <h2>Ready, Blocked, or Needs Clarification?</h2>
-    <p>For each fictional post below, decide its status and say why.</p>
-    <div id="readinessExercise"></div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" data-goto="2">Back</button>
-      <button class="btn btn-primary" data-goto="4">Continue to Check</button>
-    </div>
-  </section>
-
-  <!-- STEP 4: CHECK -->
-  <section class="step-panel folder-tab" data-tab="Check" data-step="4">
-    <div class="step-kicker">Check — publishing error</div>
-    <h2>A post goes live with the wrong image</h2>
-    <p>Write a concise internal note using: Issue → Evidence → Impact → Action → Next Step.</p>
-    <div class="exercise-item"><label class="prompt">Issue</label><textarea class="text-response" id="errIssue"></textarea></div>
-    <div class="exercise-item"><label class="prompt">Evidence</label><textarea class="text-response" id="errEvidence"></textarea></div>
-    <div class="exercise-item"><label class="prompt">Impact</label><textarea class="text-response" id="errImpact"></textarea></div>
-    <div class="exercise-item"><label class="prompt">Action</label><textarea class="text-response" id="errAction"></textarea></div>
-    <div class="exercise-item"><label class="prompt">Next Step</label><textarea class="text-response" id="errNextStep"></textarea></div>
-    <div class="btn-row"><button class="btn btn-secondary" id="revealCheck">Show one way to write this</button></div>
-    <div class="callout" id="checkReveal" style="display:none; margin-top:16px;">
-      <strong>Issue:</strong> Wrong product image published on the [date] Instagram post.<br>
-      <strong>Evidence:</strong> Live post shows the gift-box image instead of the approved single-jar image; screenshot saved.<br>
-      <strong>Impact:</strong> Post is live with an inaccurate product image; risk of customer confusion about what's actually being promoted.<br>
-      <strong>Action:</strong> Replaced the image with the approved asset and re-published; logged the correction time.<br>
-      <strong>Next Step:</strong> Confirmed with the client that the correction is visible; double-checking asset file names before scheduling going forward to prevent a repeat.
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" data-goto="3">Back</button>
-      <button class="btn btn-primary" data-goto="5">Continue to Apply</button>
-    </div>
-  </section>
-
-  <!-- STEP 5: APPLY -->
-  <section class="step-panel folder-tab" data-tab="Apply" data-step="5">
-    <div class="step-kicker">Apply — work sample</div>
-    <h2>Build the Publishing &amp; Approval Plan</h2>
-    <p>A one-page plan plus a pre-publish checklist for Amihan Kitchen.</p>
-    <div id="planBuilder"></div>
-    <h3 style="font-size:1rem; margin-top:20px;">Pre-publish checklist (included automatically in your export)</h3>
-    <ul style="font-size:0.88rem; color:var(--ink-soft);">
-      <li>Correct platform and account</li><li>Correct asset and version</li><li>Caption reviewed</li>
-      <li>Links tested</li><li>CTA correct</li><li>Required tags or mentions confirmed</li>
-      <li>Approval recorded</li><li>Date/time/time zone correct</li><li>Rights/permissions checked</li>
-      <li>Sensitive claims or information reviewed</li>
-    </ul>
-    <div class="btn-row"><button class="btn btn-secondary" id="buildExport" type="button">Generate my Publishing &amp; Approval Plan</button></div>
-    <div class="export-box no-print" id="exportBox" style="display:none;"></div>
-    <div class="save-reminder no-print" id="saveReminder" style="display:none;">
-      Save this before you leave the page — copy the text above into a document, or use your browser's Print → Save as PDF. This site does not store your written work; it only remembers that you've completed the lesson.
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" data-goto="4">Back</button>
-      <button class="btn btn-primary" id="finishLesson">Mark Lesson 8 complete</button>
-    </div>
-  </section>
-
-  <!-- STEP 6: COMPLETE -->
-  <section class="step-panel folder-tab" data-tab="Done" data-step="6" data-state="done">
-    <span class="stamp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2l-3.5-3.6L4 14.1l5 5 11-11-1.5-1.4z"/></svg>
-      Lesson 8 complete
-    </span>
-    <h2 style="margin-top:14px;">You now know how to protect a client from publishing mistakes</h2>
-    <p>You practiced sequencing the publishing stages, handled a broken-link request, audited five posts for readiness, wrote a publishing-error note, and produced the Publishing &amp; Approval Plan.</p>
-    <p>Next up: <strong>Lesson 9 — Community Management, Engagement &amp; Social Listening.</strong></p>
-    <div class="lesson-nav-footer">
-      <a class="btn btn-secondary" href="../">← Back to course map</a>
-      <a class="btn btn-primary" href="../lesson-9/">Start Lesson 9 →</a>
-    </div>
-  </section>
-
+<section class="step-panel folder-tab" data-tab="Done" data-step="7" data-state="done">
+<span class="stamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2l-3.5-3.6L4 14.1l5 5 11-11-1.5-1.4z"/></svg>Lesson 8 complete</span>
+<h2 style="margin-top:14px;">You can now protect the publishing process</h2>
+<p>You practiced publishing readiness, documented a live-post error, completed the knowledge check, and prepared a five-part Publishing &amp; Approval Pack for Amihan Kitchen.</p>
+<p>Next up: <strong>Lesson 9 — Community Management &amp; Social Listening.</strong></p>
+<div class="lesson-nav-footer"><a class="btn btn-secondary" href="../">← Back to course map</a><a class="btn btn-primary" href="../lesson-9/">Start Lesson 9 →</a></div>
+</section>
 </main>
-
-<footer class="site-footer">
-  <div class="container">Probinsiyanong VA Free Training — Social Media Management VA — genuinely free, no account required.</div>
-</footer>
-
-<script src="../shared/progress-smm.js"></script>
+<footer class="site-footer"><div class="container">Probinsiyanong VA Free Training — Social Media Management VA — genuinely free, no account required.</div></footer>
+<script src="../shared/pva-core/progress-core.js"></script>
+<script src="../shared/smm/manifest.js"></script>
+<script src="../shared/smm/validators.js"></script>
+<script src="../shared/smm/quiz.js"></script>
+<script src="../shared/smm/quizzes/lesson-8.js"></script>
 <script>
 (function () {
-  "use strict";
-  var LESSON_ID = "lesson-8";
+"use strict";
+var LESSON_N = 8;
+// ==== PVA lesson runtime (shared pattern, locked in Phase 2) — part A: begin ====
+  // All progress goes to the v2 store (pva-smm-ft-v2). Drafts keep their v1 field ids,
+  // namespaced as "lesson-N:<fieldId>", which is exactly where the one-time v1 migration
+  // puts them. The v1 key (pva-smm-ft-progress) is only read, never written.
+  var LESSON_ID = "lesson-" + LESSON_N, NN = (LESSON_N < 10 ? "0" : "") + LESSON_N;
+  var L = (function () {
+    var ok = window.PVACore && window.PVASMMManifest && window.PVASMMValidators;
+    var store = null;
+    if (ok) {
+      store = PVACore.create({ storageKey: "pva-smm-ft-v2", courseId: PVASMMManifest.courseId, manifest: PVASMMManifest,
+        rules: PVASMMValidators, legacy: { key: "pva-smm-ft-progress" } });
+    }
+    function legacyStep(lessonId) {
+      try {
+        var v1 = JSON.parse(window.localStorage.getItem("pva-smm-ft-progress") || "null");
+        return v1 && v1[lessonId] && typeof v1[lessonId].lastStep === "number" ? v1[lessonId].lastStep : 0;
+      } catch (e) { return 0; }
+    }
+    return {
+      store: store,
+      getDraft: function (lessonId, key, fallback) { return store ? store.getDraft(lessonId + ":" + key, fallback) : fallback; },
+      saveDraft: function (lessonId, key, value) { return store ? store.saveDraft(lessonId + ":" + key, value) : false; },
+      getStepProgress: function (lessonId) {
+        var v = store ? store.getDraft(lessonId + ":lastStep", null) : null;
+        return typeof v === "number" ? v : legacyStep(lessonId);
+      },
+      saveStepProgress: function (lessonId, step) { if (store) store.saveDraft(lessonId + ":lastStep", step); }
+    };
+  })();
   var steps = Array.prototype.slice.call(document.querySelectorAll(".step-panel"));
   var stepNav = document.getElementById("stepNav");
-  var stepLabels = ["Start", "Learn", "Observe", "Practice", "Check", "Apply", "Done"];
-  var reachedMax = window.PVASMM.getStepProgress(LESSON_ID) || 0;
+  var stepLabels = ["Start", "Learn", "Observe", "Practice", "Check", "Knowledge Check", "Apply", "Done"];
+  var DONE_STEP = 7;
+  var reachedMax = L.getStepProgress(LESSON_ID) || 0;
+  var onStep = function () {};
 
   function renderStepNav(activeIndex) {
     stepNav.innerHTML = "";
@@ -196,188 +238,313 @@
       var chip = document.createElement(i <= reachedMax ? "button" : "span");
       chip.className = "step-chip" + (i === activeIndex ? " is-current" : "") + (i < activeIndex ? " is-done" : "");
       chip.textContent = (i + 1) + ". " + label;
-      if (i <= reachedMax) { chip.type = "button"; chip.addEventListener("click", function () { goTo(i); }); }
+      if (i <= reachedMax) {
+        chip.type = "button";
+        chip.addEventListener("click", function () { goTo(i); });
+      }
       stepNav.appendChild(chip);
     });
   }
+
   function goTo(index) {
     steps.forEach(function (s) { s.classList.remove("is-active"); });
     steps[index].classList.add("is-active");
     if (index > reachedMax) reachedMax = index;
-    window.PVASMM.saveStepProgress(LESSON_ID, reachedMax);
+    L.saveStepProgress(LESSON_ID, reachedMax);
     renderStepNav(index);
     document.getElementById("lessonProgressBar").style.width = Math.round((index / (steps.length - 1)) * 100) + "%";
+    onStep(index);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
   document.querySelectorAll("[data-goto]").forEach(function (btn) {
     btn.addEventListener("click", function () { goTo(parseInt(btn.getAttribute("data-goto"), 10)); });
   });
 
   function escapeHtml(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-
-  // ---- Learn: order the 4 stages ----
-  var stages = ["Drafting", "Approval", "Scheduling", "Publishing"];
-  (function renderOrderExercise() {
-    var zone = document.getElementById("orderZone");
-    var shuffled = stages.slice().sort(function () { return Math.random() - 0.5; });
-    shuffled.forEach(function (s) {
-      var chip = document.createElement("div");
-      chip.className = "drag-chip";
-      chip.textContent = s;
-      chip.draggable = true;
-      chip.id = "order-" + s;
-      chip.style.display = "block";
-      chip.addEventListener("dragstart", function (e) { e.dataTransfer.setData("text/plain", chip.id); });
-      zone.appendChild(chip);
-    });
-    zone.addEventListener("dragover", function (e) { e.preventDefault(); });
-    zone.addEventListener("drop", function (e) {
-      e.preventDefault();
-      var id = e.dataTransfer.getData("text/plain");
-      var dragged = document.getElementById(id);
-      var after = getDragAfterElement(zone, e.clientY);
-      if (after == null) zone.appendChild(dragged);
-      else zone.insertBefore(dragged, after);
-    });
-    function getDragAfterElement(container, y) {
-      var els = Array.prototype.slice.call(container.querySelectorAll(".drag-chip"));
-      return els.reduce(function (closest, child) {
-        var box = child.getBoundingClientRect();
-        var offset = y - box.top - box.height / 2;
-        if (offset < 0 && offset > closest.offset) return { offset: offset, element: child };
-        return closest;
-      }, { offset: Number.NEGATIVE_INFINITY }).element;
+  // ==== PVA lesson runtime — part A: end ====
+  // One-time migration: old Lesson 8 used step 5 for Apply; v2 adds Knowledge Check at step 5.
+  // Keep every original draft key and shift only the migrated step pointer once.
+  if (!L.getDraft(LESSON_ID, "lesson8StepMapV2", false)) {
+    var previousStep = L.getDraft(LESSON_ID, "lastStep", null);
+    if (typeof previousStep === "number" && previousStep >= 5 && previousStep <= 6) {
+      L.saveDraft(LESSON_ID, "lastStep", previousStep + 1);
     }
-    zone.addEventListener("click", function (e) {
-      if (!e.target.classList.contains("drag-chip")) return;
-      var chip = e.target;
-      var prev = chip.previousElementSibling;
-      if (prev) zone.insertBefore(chip, prev);
-      else zone.appendChild(chip);
+    L.saveDraft(LESSON_ID, "lesson8StepMapV2", true);
+  }
+
+  var planFields = [
+    {id:"planApprovalRule",label:"Approval rule and version control",value:"Drafts must be approved by the authorized client contact before scheduling. Approval applies to the identified caption and asset versions."},
+    {id:"planWhoApproves",label:"Who approves what (fictional training roles)",value:""},
+    {id:"planSchedulingProcess",label:"Scheduling process and tool (label any proposal fictional)",value:""},
+    {id:"planVerification",label:"Post-publish verification steps",value:""},
+    {id:"planEscalation",label:"Exception and escalation procedure (fictional proposal)",value:""}
+  ];
+  var logFields = [
+    ["postId","Post ID"],["platform","Platform/account"],["captionVersion","Caption/content version"],["assetVersion","Asset version"],
+    ["approver","Authorized approver"],["approvalStatus","Approval status"],["approvalDate","Approval date or pending status"],
+    ["evidence","Evidence/reference"],["conditions","Conditions or requested changes"],["publishingStatus","Publishing status"]
+  ];
+  var checklistItems = [
+    "Correct platform and account",
+    "Correct approved asset and version",
+    "Caption reviewed and approved",
+    "Links tested and correct destination confirmed",
+    "CTA matches the destination and objective",
+    "Required tags and mentions confirmed",
+    "Approval and any conditions recorded",
+    "Date, time, and time zone confirmed",
+    "Rights and permissions checked",
+    "Sensitive claims and information reviewed by the appropriate person"
+  ];
+  var verificationFields = [
+    ["verificationPostId","Post ID"],["verificationPlatform","Platform/account"],["verificationCheckedAt","Date/time checked"],
+    ["verificationCaptionCreative","Caption and creative compared with approved version"],["verificationLinksTags","Link and tag checks"],
+    ["verificationFindings","Findings"],["verificationStatus","Final status"],["verificationEvidence","Evidence reference"]
+  ];
+  function fieldValue(id, fallback) { return L.getDraft(LESSON_ID, id, fallback === undefined ? "" : fallback); }
+  function saveOnBlur(el,id) { el.addEventListener("blur",function(){L.saveDraft(LESSON_ID,id,el.value);}); }
+  function renderPlanBuilder() {
+    var wrap=document.getElementById("planBuilder");
+    if(wrap.childElementCount) return;
+    planFields.forEach(function(f){
+      var div=document.createElement("div");div.className="exercise-item";
+      var label=document.createElement("label");label.className="prompt";label.htmlFor=f.id;label.textContent=f.label;
+      var ta=document.createElement("textarea");ta.className="text-response";ta.id=f.id;ta.value=fieldValue(f.id,f.value);
+      saveOnBlur(ta,f.id);div.appendChild(label);div.appendChild(ta);wrap.appendChild(div);
+    });
+  }
+  function renderApprovalLog() {
+    var wrap=document.getElementById("approvalLogBuilder");
+    if(wrap.childElementCount) return;
+    for(var i=1;i<=5;i++){
+      var card=document.createElement("div");card.className="approval-record";
+      var h=document.createElement("h3");h.textContent="Approval record "+i;card.appendChild(h);
+      var grid=document.createElement("div");grid.className="approval-fields";
+      logFields.forEach(function(f){
+        var id="log"+i+"_"+f[0],label=document.createElement("label");label.textContent=f[1];
+        var input=document.createElement("input");input.type="text";input.id=id;input.value=fieldValue(id,"");
+        label.appendChild(input);saveOnBlur(input,id);grid.appendChild(label);
+      });
+      card.appendChild(grid);wrap.appendChild(card);
+    }
+  }
+  function renderChecklist() {
+    var wrap=document.getElementById("prepublishChecklist");
+    if(wrap.childElementCount) return;
+    checklistItems.forEach(function(item,i){
+      var id="precheck_"+i,row=document.createElement("label");row.className="checklist-item";
+      var input=document.createElement("input");input.type="checkbox";input.id=id;input.checked=fieldValue(id,false)===true;
+      input.addEventListener("change",function(){L.saveDraft(LESSON_ID,id,input.checked);});
+      var span=document.createElement("span");span.textContent=item;row.appendChild(input);row.appendChild(span);wrap.appendChild(row);
+    });
+  }
+  function renderVerification() {
+    var wrap=document.getElementById("verificationBuilder");
+    if(wrap.childElementCount) return;
+    verificationFields.forEach(function(f){
+      var label=document.createElement("label");label.textContent=f[1];
+      var el=(f[0]==="verificationFindings"||f[0]==="verificationCaptionCreative"||f[0]==="verificationLinksTags")?document.createElement("textarea"):document.createElement("input");
+      el.className="text-response";el.id=f[0];el.value=fieldValue(f[0],"");
+      if(el.tagName==="TEXTAREA")el.style.minHeight="76px";
+      label.appendChild(el);saveOnBlur(el,f[0]);wrap.appendChild(label);
+    });
+  }
+  function renderApplyPack(){renderPlanBuilder();renderApprovalLog();renderChecklist();renderVerification();}
+  onStep=function(index){if(index===6)renderApplyPack();};
+
+  // Migrate and preserve the existing Observe, Practice, and Check drafts using their original IDs.
+  var observe=document.getElementById("observeNotes");observe.value=fieldValue("observeNotes","");saveOnBlur(observe,"observeNotes");
+  document.getElementById("revealObserve").addEventListener("click",function(){document.getElementById("observeReveal").hidden=false;});
+  var readinessPosts=[
+    {text:"All pre-publish checks are complete: the caption and asset are approved; the correct account and schedule are confirmed; the link works; and required permissions are recorded.",suggested:"Ready"},
+    {text:"The asset is available, but the caption is still a draft and has not been reviewed.",suggested:"Blocked"},
+    {text:"The post is approved, but the scheduled date and time have not been specified.",suggested:"Needs Clarification"},
+    {text:"The post contains a product-page link, but nobody has tested whether it works.",suggested:"Blocked"},
+    {text:"The post uses a customer's photo, but permission to repost it is unclear.",suggested:"Needs Clarification"}
+  ];
+  (function renderReadiness(){
+    var wrap=document.getElementById("readinessExercise");
+    readinessPosts.forEach(function(post,i){
+      var div=document.createElement("div");div.className="exercise-item";
+      var prompt=document.createElement("p");prompt.className="prompt";prompt.textContent="Case "+(i+1)+": "+post.text;div.appendChild(prompt);
+      var choices=document.createElement("div");choices.className="choice-row";
+      ["Ready","Blocked","Needs Clarification"].forEach(function(choice){
+        var b=document.createElement("button");b.type="button";b.className="choice-btn";b.textContent=choice;
+        b.addEventListener("click",function(){
+          choices.querySelectorAll("button").forEach(function(x){x.classList.remove("selected");});
+          b.classList.add("selected");L.saveDraft(LESSON_ID,"readiness_choice_"+i,choice);
+        });
+        if(fieldValue("readiness_choice_"+i,"")===choice)b.classList.add("selected");
+        choices.appendChild(b);
+      });
+      var why=document.createElement("textarea");why.className="text-response";why.style.marginTop="8px";why.placeholder="Why is this the right status, and what is the next action?";
+      why.value=fieldValue("readiness_why_"+i,"");saveOnBlur(why,"readiness_why_"+i);
+      div.appendChild(choices);div.appendChild(why);wrap.appendChild(div);
     });
   })();
-  document.getElementById("checkOrder").addEventListener("click", function () {
-    var chips = Array.prototype.slice.call(document.getElementById("orderZone").querySelectorAll(".drag-chip"));
-    var correctCount = 0;
-    chips.forEach(function (chip, i) {
-      if (stages[i] === chip.textContent) {
-        correctCount++;
-        chip.style.borderColor = "var(--ok)"; chip.style.background = "rgba(62,110,78,0.12)";
-      } else {
-        chip.style.borderColor = "var(--rust)"; chip.style.background = "rgba(162,77,61,0.1)";
-      }
-    });
-    var fb = document.getElementById("orderFeedback");
-    fb.classList.add("show", "ok");
-    fb.textContent = correctCount + " of " + stages.length + " correct. Right order: " + stages.join(" → ");
+  ["errIssue","errEvidence","errImpact","errAction","errNextStep"].forEach(function(id){
+    var el=document.getElementById(id);el.value=fieldValue(id,"");saveOnBlur(el,id);
+  });
+  document.getElementById("revealCheck").addEventListener("click",function(){document.getElementById("checkReveal").hidden=false;});
+
+  // The approved Lesson 8 work sample uses five sections; validation checks completeness only.
+  function workSample(){
+    renderApplyPack();
+    var workflow={};
+    planFields.forEach(function(f){var el=document.getElementById(f.id);workflow[f.id]=el.value.trim();L.saveDraft(LESSON_ID,f.id,el.value);});
+    var approvalLog=[];
+    for(var i=1;i<=5;i++){
+      var row=[];
+      logFields.forEach(function(f){var id="log"+i+"_"+f[0],el=document.getElementById(id);row.push(el.value.trim());L.saveDraft(LESSON_ID,id,el.value);});
+      approvalLog.push(row);
+    }
+    var prepublishChecklist=checklistItems.map(function(item,i){var id="precheck_"+i,el=document.getElementById(id);L.saveDraft(LESSON_ID,id,el.checked);return el.checked;});
+    var verification={};
+    verificationFields.forEach(function(f){var el=document.getElementById(f[0]);verification[f[0]]=el.value.trim();L.saveDraft(LESSON_ID,f[0],el.value);});
+    var exception={};
+    ["errIssue","errEvidence","errImpact","errAction","errNextStep"].forEach(function(id){var el=document.getElementById(id);exception[id]=el.value.trim();L.saveDraft(LESSON_ID,id,el.value);});
+    return {workflow:workflow,approvalLog:approvalLog,prepublishChecklist:prepublishChecklist,verification:verification,exception:exception};
+  }
+  document.getElementById("buildExport").addEventListener("click",function(){
+    var s=workSample(),lines=["PUBLISHING & APPROVAL PACK — AMIHAN KITCHEN","Probinsiyanong VA Free Training — fictional training work sample",""];
+    lines.push("1. PUBLISHING WORKFLOW SUMMARY");
+    planFields.forEach(function(f){lines.push(f.label.toUpperCase()+": "+(s.workflow[f.id]||"—"));});
+    lines.push("","2. APPROVAL LOG");
+    s.approvalLog.forEach(function(row,i){lines.push("Record "+(i+1));logFields.forEach(function(f,j){lines.push(f[1]+": "+(row[j]||"—"));});});
+    lines.push("","3. PRE-PUBLISH CHECKLIST");
+    checklistItems.forEach(function(item,i){lines.push("["+(s.prepublishChecklist[i]?"x":" ")+"] "+item);});
+    lines.push("","4. POST-PUBLISH VERIFICATION RECORD");
+    verificationFields.forEach(function(f){lines.push(f[1]+": "+(s.verification[f[0]]||"—"));});
+    lines.push("","5. EXCEPTION / ESCALATION NOTE");
+    ["errIssue","errEvidence","errImpact","errAction","errNextStep"].forEach(function(id,i){lines.push(["Issue","Evidence","Impact","Action","Next Step"][i]+": "+(s.exception[id]||"—"));});
+    var box=document.getElementById("exportBox");box.textContent=lines.join("\n");box.style.display="block";document.getElementById("saveReminder").style.display="block";
   });
 
-  // ---- Observe ----
-  document.getElementById("observeNotes").value = window.PVASMM.getDraft(LESSON_ID, "observeNotes", "");
-  document.getElementById("observeNotes").addEventListener("blur", function (e) { window.PVASMM.saveDraft(LESSON_ID, "observeNotes", e.target.value); });
-  document.getElementById("revealObserve").addEventListener("click", function () { document.getElementById("observeReveal").style.display = "block"; });
+  // ==== PVA lesson runtime (shared pattern, locked in Phase 2) — part B: begin ====
+// ==== PVA lesson runtime (shared pattern, locked in Phase 2) — part B: begin ====
+  // ---- Storage status ----
+  // The v2 store falls back to memory when browser storage is unavailable or a write
+  // fails. Learners must see that, and must never be told something was saved when it wasn't.
+  var storageNotice = document.getElementById("storageNotice");
+  function showStorageNotice() { storageNotice.hidden = false; }
+  function persistent() { return !!(L.store && L.store.isPersistent()); }
+  if (L.store) {
+    L.store.on("storage-unavailable", showStorageNotice); // also fires at once if already in memory mode
+    document.getElementById("storageBackup").addEventListener("click", function () {
+      var st = document.getElementById("storageBackupStatus");
+      try {
+        var blob = new Blob([L.store.exportBackup()], { type: "application/json" });
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = "smm-va-progress-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        st.textContent = "Backup downloaded. Keep the file until you have restored it in a browser that saves progress.";
+      } catch (e) { st.textContent = "The backup could not be downloaded here. Copy your written answers into a document before leaving."; }
+    });
+  }
 
-  // ---- Practice: readiness audit ----
-  var readinessPosts = [
-    { text: "Post has an approved caption and asset, and the client said \"approved\" in writing yesterday.", suggested: "Ready" },
-    { text: "Post has an asset, but the caption is still in draft and hasn't been reviewed.", suggested: "Blocked" },
-    { text: "Post is approved, but the scheduled date/time wasn't specified anywhere.", suggested: "Needs Clarification" },
-    { text: "Post links to a product page, but nobody has actually clicked the link to confirm it works.", suggested: "Blocked" },
-    { text: "Post uses a customer's photo, and it's unclear whether permission was given to repost it.", suggested: "Needs Clarification" }
-  ];
-  (function renderReadiness() {
-    var wrap = document.getElementById("readinessExercise");
-    readinessPosts.forEach(function (post, i) {
-      var div = document.createElement("div");
-      div.className = "exercise-item";
-      div.innerHTML =
-        '<div class="prompt">' + post.text + '</div>' +
-        '<div class="choice-row"><button class="choice-btn" data-c="Ready">Ready</button><button class="choice-btn" data-c="Blocked">Blocked</button><button class="choice-btn" data-c="Needs Clarification">Needs Clarification</button></div>' +
-        '<textarea class="text-response" style="margin-top:8px;" placeholder="Why?"></textarea>';
-      wrap.appendChild(div);
-      var ta = div.querySelector("textarea");
-      ta.value = window.PVASMM.getDraft(LESSON_ID, "readiness_why_" + i, "");
-      ta.addEventListener("blur", function (e) { window.PVASMM.saveDraft(LESSON_ID, "readiness_why_" + i, e.target.value); });
-      var savedChoice = window.PVASMM.getDraft(LESSON_ID, "readiness_choice_" + i, "");
-      div.querySelectorAll(".choice-btn").forEach(function (b) {
-        if (b.getAttribute("data-c") === savedChoice) b.classList.add("selected");
-        b.addEventListener("click", function () {
-          div.querySelectorAll(".choice-btn").forEach(function (x) { x.classList.remove("selected"); });
-          b.classList.add("selected");
-          window.PVASMM.saveDraft(LESSON_ID, "readiness_choice_" + i, b.getAttribute("data-c"));
-        });
+  // ---- Knowledge Check (shared quiz engine) ----
+  // The pool loads from ../shared/smm/quizzes/lesson-N.js only after it has passed content review.
+  // Until then the requirement stays fail-safe ("quiz-pending") and the lesson cannot be finished.
+  var quizHost = document.getElementById("lessonQuiz"), quizStatus = document.getElementById("quizStatus"),
+      quizReview = document.getElementById("quizReview"), quiz = null, pool = window["PVASMMQuizLesson" + LESSON_N];
+  var quizPending = !pool;
+  if (L.store && window.PVASMMQuiz && pool) {
+    quiz = PVASMMQuiz.create({ pool: pool, store: L.store, requirementId: "l" + NN + "-quiz",
+      historyKey: LESSON_ID + ":quiz-history", questionsPerAttempt: 10, passMark: PVASMMManifest.passMark });
+  }
+  function renderQuiz() {
+    quizHost.innerHTML = ""; quizReview.innerHTML = "";
+    quiz.current().forEach(function (q, i) {
+      var f = document.createElement("fieldset"); f.className = "exercise-item";
+      var legend = document.createElement("legend"); legend.textContent = (i + 1) + ". " + q.prompt; f.appendChild(legend);
+      q.options.forEach(function (o, j) {
+        var label = document.createElement("label"); label.style.display = "block"; label.style.margin = ".45rem 0";
+        var input = document.createElement("input"); input.type = "radio"; input.name = "pva-l" + LESSON_N + "-q" + i; input.value = String(j);
+        label.appendChild(input); label.appendChild(document.createTextNode(" " + o.text)); f.appendChild(label);
+      });
+      quizHost.appendChild(f);
+    });
+    var submit = document.createElement("button"); submit.type = "button"; submit.className = "btn btn-primary"; submit.textContent = "Submit answers";
+    submit.addEventListener("click", function () {
+      if (quiz.isSubmitted()) return;
+      var answers = Array.prototype.map.call(quizHost.querySelectorAll("fieldset"), function (f) {
+        var x = f.querySelector("input:checked"); return x ? Number(x.value) : -1;
+      });
+      if (answers.some(function (x) { return x < 0; })) { quizStatus.textContent = "Please answer all 10 questions."; return; }
+      var r = quiz.submit(answers);
+      quizStatus.setAttribute("tabindex", "-1"); // focusable for the move below, not added to the Tab order
+      submit.disabled = true;
+      quizHost.querySelectorAll("input").forEach(function (x) { x.disabled = true; });
+      quizStatus.textContent = "Score: " + r.score + "/10. Best: " + r.best + "/10. " +
+        (r.passed ? "Knowledge check passed." : "You need at least 8/10. Review the explanations, then start a new attempt.") +
+        (r.saved ? "" : " This result is NOT saved in this browser and will be lost when you close or reload the page. See the notice at the top of the page.");
+      if (!r.saved) showStorageNotice();
+      quizStatus.focus(); // a11y: the disabled Submit button would otherwise drop focus; land on the score, review follows
+      r.review.forEach(function (x, i) {
+        var p = document.createElement("p");
+        p.textContent = (i + 1) + ". " + (x.correct ? "Correct. " : "Not quite. Correct answer: " + x.correctAnswer + ". ") + x.explanation;
+        quizReview.appendChild(p);
       });
     });
-  })();
-
-  // ---- Check: error note ----
-  ["errIssue", "errEvidence", "errImpact", "errAction", "errNextStep"].forEach(function (id) {
-    var el = document.getElementById(id);
-    el.value = window.PVASMM.getDraft(LESSON_ID, id, "");
-    el.addEventListener("blur", function (e) { window.PVASMM.saveDraft(LESSON_ID, id, e.target.value); });
+    quizHost.appendChild(submit);
+  }
+  var startQuiz = document.getElementById("startQuiz");
+  if (quizPending) {
+    startQuiz.hidden = true;
+    quizStatus.textContent = "This lesson's knowledge check is still in content review and is not available yet. " +
+      "You can continue to Apply and save your work sample now; you will be able to finish the lesson once the knowledge check is released.";
+  }
+  startQuiz.addEventListener("click", function () {
+    if (!quiz) { quizStatus.textContent = "The knowledge check could not load. Reload the page to try again."; return; }
+    quiz.start(); renderQuiz(); quizStatus.textContent = "Choose one answer for each question.";
+    var firstQ = quizHost.querySelector("fieldset"); firstQ.setAttribute("tabindex", "-1"); firstQ.focus(); // a11y: questions render above Start; go to question 1
   });
-  document.getElementById("revealCheck").addEventListener("click", function () { document.getElementById("checkReveal").style.display = "block"; });
+  if (quiz) {
+    var hist = quiz.history();
+    if (hist.attempts) quizStatus.textContent = "Previous attempts: " + hist.attempts + ". Best score: " + hist.best + "/10." +
+      (L.store.requirementStatus("l" + NN + "-quiz").passed ? " Knowledge check passed." : "");
+  }
 
-  // ---- Apply: plan builder ----
-  var planFields = [
-    { id: "planApprovalRule", label: "Client approval rule", value: "Drafts must be approved by the client before scheduling. Sensitive claims, customer stories, complaints, and rights questions require client review." },
-    { id: "planWhoApproves", label: "Who approves what", value: "" },
-    { id: "planSchedulingProcess", label: "Scheduling process / tool", value: "" },
-    { id: "planVerification", label: "Post-publish verification steps", value: "" },
-    { id: "planEscalation", label: "What to do if something goes wrong", value: "" }
-  ];
-  (function renderPlanBuilder() {
-    var wrap = document.getElementById("planBuilder");
-    planFields.forEach(function (f) {
-      var div = document.createElement("div");
-      div.className = "exercise-item";
-      div.innerHTML = '<label class="prompt" for="' + f.id + '">' + f.label + '</label><textarea class="text-response" id="' + f.id + '"></textarea>';
-      wrap.appendChild(div);
-      var ta = div.querySelector("textarea");
-      ta.value = window.PVASMM.getDraft(LESSON_ID, f.id, f.value);
-      ta.addEventListener("blur", function (e) { window.PVASMM.saveDraft(LESSON_ID, f.id, e.target.value); });
-    });
-  })();
-
-  document.getElementById("buildExport").addEventListener("click", function () {
-    var box = document.getElementById("exportBox");
-    var lines = ["PUBLISHING & APPROVAL PLAN — Amihan Kitchen", "Probinsiyanong VA Free Training — fictional training work sample", ""];
-    planFields.forEach(function (f) {
-      var val = document.getElementById(f.id).value.trim();
-      window.PVASMM.saveDraft(LESSON_ID, f.id, val);
-      lines.push(f.label.toUpperCase() + ": " + (val || "—"));
-      lines.push("");
-    });
-    lines.push("PRE-PUBLISH CHECKLIST:");
-    ["Correct platform and account", "Correct asset and version", "Caption reviewed", "Links tested", "CTA correct",
-     "Required tags or mentions confirmed", "Approval recorded", "Date/time/time zone correct", "Rights/permissions checked",
-     "Sensitive claims or information reviewed"].forEach(function (item) { lines.push("[ ] " + item); });
-    box.textContent = lines.join("\n");
-    box.style.display = "block";
-    document.getElementById("saveReminder").style.display = "block";
-  });
-
+  // ---- Finish lesson (both requirements must pass) ----
+  var finishStatus = document.getElementById("finishStatus");
   document.getElementById("finishLesson").addEventListener("click", function () {
-    window.PVASMM.markLessonComplete(LESSON_ID);
-    goTo(6);
+    var sample = workSample(); // also saves the work-sample drafts
+    if (!L.store) { finishStatus.textContent = "Progress tools could not load, so completion cannot be recorded. Reload the page to try again."; return; }
+    L.store.recordAttempt("l" + NN + "-ws", { answer: sample });
+    var ws = PVASMMValidators["l" + NN + "-ws"](sample), qz = L.store.requirementStatus("l" + NN + "-quiz");
+    if (!ws.ok || !qz.passed) {
+      var parts = [];
+      if (!ws.ok) parts.push("Work sample: " + ws.missing.join("; ") + ".");
+      if (!qz.passed) parts.push(quizPending ? "Knowledge check: not available yet (still in content review)." : "Knowledge check: pass with at least 8/10.");
+      finishStatus.textContent = "Not complete yet. " + parts.join(" ");
+      return;
+    }
+    var done = L.store.markLessonComplete(LESSON_N);
+    if (!done.ok) { finishStatus.textContent = "Completion was not recorded. Review the requirements and try again."; return; }
+    if (!done.saved || !persistent()) {
+      // Requirements are met, but completion is only in memory: do not show the Done step.
+      showStorageNotice();
+      finishStatus.textContent = "All Lesson " + LESSON_N + " requirements are met, but this browser could not save your completion, so Lesson " + LESSON_N + " is NOT recorded as complete yet. Download a backup using the button at the top of the page, then restore it in a browser that saves progress and finish the lesson there.";
+      storageNotice.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    finishStatus.textContent = "Lesson " + LESSON_N + " requirements passed and progress saved.";
+    goTo(DONE_STEP);
   });
 
-  goTo(Math.min(window.PVASMM.getStepProgress(LESSON_ID) || 0, steps.length - 2));
+  // ---- Init ----
+  goTo(Math.min(L.getStepProgress(LESSON_ID) || 0, steps.length - 2));
+  // ==== PVA lesson runtime — part B: end ====
 })();
 </script>
-
 <script data-dev-preview-banner>
-/* Development preview banner: shown only on Cloudflare preview addresses
-   (<id>.pva-smm-free-training.pages.dev, dev-v2-0.pva-smm-free-training.pages.dev),
-   never on the official course at pva-smm-free-training.pages.dev. */
-(function () {
-  if (!/\.pva-smm-free-training\.pages\.dev$/i.test(location.hostname)) return;
-  var b = document.createElement("div");
-  b.className = "dev-preview-banner"; b.setAttribute("role", "note");
-  b.innerHTML = "<strong>Development preview</strong> \u2014 not the official course. Content may be unfinished or change. " +
-    "The official course is at <a href=\"https://pva-smm-free-training.pages.dev/\">pva-smm-free-training.pages.dev</a>.";
-  document.body.insertBefore(b, document.body.firstChild);
+/* Development preview banner: shown only on Cloudflare preview addresses. */
+(function(){
+ if(!/\.pva-smm-free-training\.pages\.dev$/i.test(location.hostname))return;
+ var b=document.createElement("div");b.className="dev-preview-banner";b.setAttribute("role","note");
+ b.innerHTML="<strong>Development preview</strong> — not the official course. Content may be unfinished or change. The official course is at <a href=\"https://pva-smm-free-training.pages.dev/\">pva-smm-free-training.pages.dev</a>.";
+ document.body.insertBefore(b,document.body.firstChild);
 })();
 </script>
-</body>
-</html>
+</body></html>
